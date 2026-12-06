@@ -25,11 +25,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Dipin agar hasil format/analyze identik dengan environment lokal
+          # dan tidak berubah saat channel stable merilis versi baru.
+          flutter-version: 3.47.1
           channel: stable
           cache: true
 
@@ -52,7 +55,7 @@ jobs:
         run: flutter build appbundle --release
 
       - name: Upload Android artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-builds
           path: |
