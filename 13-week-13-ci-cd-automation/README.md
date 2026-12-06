@@ -31,11 +31,6 @@ artefak.
 | ![Hasil Workflow](screenshots/hasil-workflow.png) | **1. Seluruh Step Workflow Berhasil**<br>Run `#2` pada commit `39d8316`: setup, format, analyze, test, build APK, build AAB, dan upload artefak semuanya bertanda hijau. |
 | ![Hasil Artefak](screenshots/hasil-artifact.png) | **2. Ringkasan Run dan Artefak**<br>Status `Success`, durasi `7m 8s`, dan artefak `android-builds` berukuran `81.9 MB` yang dihasilkan dari run tersebut. |
 
-> Log mentah GitHub Actions hanya dapat dibuka setelah sign in. Tangkapan layar
-> di atas diambil dari halaman publik run dan job yang menampilkan status setiap
-> step serta artefak. Bukti hasil test, analyze, dan build secara lokal
-> didokumentasikan pada bagian **Hasil Lokal** dan `docs/ci-cd-report.md`.
-
 ## Alur Pipeline
 
 ```text
@@ -146,8 +141,8 @@ Workflow dapat dipicu dengan push/PR ke `main` atau manual melalui
   - `2` adalah `versionCode` Android; naikkan setiap kali mengunggah build baru.
 - Tag `v1.0.1` dibuat pada commit yang sudah lolos CI, sehingga source, log
   pipeline, dan artefak dapat ditelusuri ke commit yang sama.
-- Untuk rilis berikutnya: naikkan versi/build number, jalankan pipeline, unduh
-  artefak, lalu buat tag baru setelah run hijau.
+- Untuk rilis berikutnya: naikkan versi/build number, jalankan pipeline, lalu buat
+  tag baru setelah run hijau.
 
 ## Keamanan dan Batasan
 
@@ -163,10 +158,21 @@ Workflow dapat dipicu dengan push/PR ke `main` atau manual melalui
 - Artefak Actions disimpan 7 hari dan dapat diunduh oleh pengguna yang memiliki
   akses ke repository. Jangan pernah menaruh keystore atau secret di dalam
   build.
-- Action pihak ketiga dipin ke tag major (`v7`, `v2`), belum ke commit SHA.
-  Untuk rantai pasok yang lebih ketat, pin ke SHA dan aktifkan Dependabot.
 - Pipeline ini adalah **CI + continuous delivery sederhana** (menyimpan
   artefak), bukan continuous deployment ke Play Store.
+
+## Refleksi
+
+1. **Masalah apa yang ditemukan otomatis sebelum perubahan di-merge?**
+   Pipeline menemukan kegagalan `flutter analyze` akibat versi Flutter yang
+   tidak dipin. Format dan test juga otomatis diperiksa, sehingga perubahan yang
+   tidak lolos standar tidak masuk ke `main`.
+2. **Informasi apa yang dibutuhkan untuk menyelidiki build yang gagal?**
+   Commit SHA, nama step yang gagal, versi Flutter/Dart, log atau annotation dari
+   GitHub Actions, hasil pemeriksaan lokal, dan artefak dari run sebelumnya.
+3. **Bagian mana yang masih perlu persetujuan atau pemeriksaan manual?**
+   Signing release, keputusan untuk mengunggah ke Play Store, peninjauan secret
+   dan API key, serta validasi APK/AAB pada perangkat sebelum dirilis.
 
 ## Struktur Folder
 
@@ -185,17 +191,3 @@ Workflow dapat dipicu dengan push/PR ke `main` atau manual melalui
 |-- pubspec.yaml              # versi 1.0.1+2
 `-- README.md
 ```
-
-## Tindakan Manual yang Masih Diperlukan
-
-1. Buka halaman run, login ke GitHub, lalu unduh artefak `android-builds` untuk
-   memverifikasi isi ZIP (APK + AAB).
-2. Untuk distribusi Play Store: buat keystore produksi, simpan material signing
-   di GitHub Actions Secrets, ubah `signingConfig` release, lalu build ulang AAB.
-3. Aktifkan branch protection yang mewajibkan job `Flutter CI` lulus sebelum
-   merge ke `main` (opsional, tetapi disarankan).
-4. Tinjau kembali penanganan API key AI: fallback `shared_preferences` menyimpan
-   key tanpa enkripsi, dan key dikirim sebagai query parameter ke endpoint
-   Google. Pertimbangkan menghapus fallback dan memakai header saja.
-5. Jika repository memakai environment/protection rules, pastikan workflow
-   diizinkan berjalan dan artefak dapat diunduh oleh reviewer.
