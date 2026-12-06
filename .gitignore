@@ -75,3 +75,16 @@ build/
 !13-week-13-ci-cd-automation/android/
 !13-week-13-ci-cd-automation/android/**
 !13-week-13-ci-cd-automation/android/.gitignore
+
+# --- Week 14: rilis beta + monitoring, butuh konfigurasi Android untuk build ---
+!14-week-14-deployment-monitoring/pubspec.yaml
+!14-week-14-deployment-monitoring/pubspec.lock
+!14-week-14-deployment-monitoring/analysis_options.yaml
+!14-week-14-deployment-monitoring/.gitignore
+!14-week-14-deployment-monitoring/test/
+!14-week-14-deployment-monitoring/test/**
+!14-week-14-deployment-monitoring/integration_test/
+!14-week-14-deployment-monitoring/integration_test/**
+!14-week-14-deployment-monitoring/android/
+!14-week-14-deployment-monitoring/android/**
+!14-week-14-deployment-monitoring/android/.gitignore

@@ -1,0 +1,13 @@
+﻿12-06 16:52:24.864  6624  6624 W FirebaseApp: Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.
+12-06 16:52:24.864  6624  6624 I FirebaseInitProvider: FirebaseApp initialization unsuccessful
+12-06 16:52:25.631  6624  6654 I FA      : App measurement initialized, version: 192000
+12-06 16:52:25.631  6624  6654 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-06 16:52:25.631  6624  6654 I FA      : To enable faster debug mode event logging run:
+12-06 16:52:25.631  6624  6654 I FA      :   adb shell setprop debug.firebase.analytics.app com.example.week5_offline_notes
+12-06 16:52:25.661  6624  6654 E FA      : Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI
+12-06 16:52:25.670  6624  6654 E FA      : Uploading is not possible. App measurement disabled
+12-06 16:52:25.680  6624  6654 I FA      : Tag Manager is not found and thus will not be used
+12-06 16:52:26.333  6624  6624 I flutter : TELEMETRY event=app_opened params={screen_name: notes}
+12-06 16:52:26.457  6624  6624 I flutter : Telemetry: Firebase tidak tersedia (PlatformException); memakai fallback lokal.
+12-06 16:52:32.878  6624  6624 I flutter : TELEMETRY event=beta_feedback_sent params={screen_name: settings}
+12-06 16:53:21.134  6624  6624 I flutter : TELEMETRY event=note_created params={screen_name: notes}
