@@ -62,3 +62,16 @@ build/
 !12-week-12-testing-quality-assurance/test/**
 !12-week-12-testing-quality-assurance/integration_test/
 !12-week-12-testing-quality-assurance/integration_test/**
+
+# --- Week 13: workflow CI/CD + platform Android untuk build artefak ---
+!13-week-13-ci-cd-automation/pubspec.yaml
+!13-week-13-ci-cd-automation/pubspec.lock
+!13-week-13-ci-cd-automation/analysis_options.yaml
+!13-week-13-ci-cd-automation/.gitignore
+!13-week-13-ci-cd-automation/test/
+!13-week-13-ci-cd-automation/test/**
+!13-week-13-ci-cd-automation/integration_test/
+!13-week-13-ci-cd-automation/integration_test/**
+!13-week-13-ci-cd-automation/android/
+!13-week-13-ci-cd-automation/android/**
+!13-week-13-ci-cd-automation/android/.gitignore
