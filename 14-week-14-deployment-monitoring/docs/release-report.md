@@ -20,6 +20,8 @@ dapat ditelusuri dan memantau sinyal setelah rilis, bukan menambah fitur baru.
 | Perangkat uji | Emulator Pixel 7, Android 16 (API 36) |
 | Hasil test | 76 test lulus |
 | Status analisis | `flutter analyze --fatal-infos` bersih |
+| CI run | [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47636226453), success, 6m 27s |
+| Artefak CI | `android-builds-week14`, 84,8 MB, retensi 7 hari |
 | Telemetry | Fallback lokal (Firebase tidak terkonfigurasi) |
 
 ## 2. Kandidat Rilis
@@ -64,6 +66,23 @@ Test baru pada Week 14 ada di `test/telemetry_test.dart` dan memverifikasi:
 - fallback lokal mencatat event dan membuang parameter sensitif;
 - nilai string dipotong menjadi 64 karakter;
 - `recordError` tidak menyimpan pesan error mentah (mis. token).
+
+### 3.1 Hasil CI
+
+Workflow `Flutter CI (Week 14)` dijalankan otomatis setelah push ke `main`.
+
+| Item | Nilai |
+|---|---|
+| Run | [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47636226453) |
+| Commit | `7b6476dd61d5cda78026eda43308b968f860b3d5` |
+| Event | `push` ke `main` |
+| Status | **success** |
+| Durasi | 6m 27s (job 6m 26s) |
+| Artefak | `android-builds-week14`, 88.898.746 byte (84,8 MB) |
+| Kedaluwarsa artefak | 7 hari |
+
+Seluruh step berhasil: setup, checkout, setup Flutter 3.47.1, `pub get`,
+format, analyze, test (76 lulus), build APK, build AAB, dan upload artefak.
 
 ## 4. Distribusi
 

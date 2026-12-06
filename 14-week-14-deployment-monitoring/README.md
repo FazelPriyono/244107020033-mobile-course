@@ -9,6 +9,9 @@ project Firebase tidak tersedia).
 ## Status
 
 - Versi aplikasi dinaikkan menjadi **`1.0.2+3`** dan diberi tag **`v1.0.2`**.
+- Workflow baru `Flutter CI (Week 14)` **hijau** pada run
+  [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47636226453)
+  (commit `7b6476d`, 6m 27s, seluruh 10 step sukses).
 - **76 test** lulus, `flutter analyze --fatal-infos` bersih, dan
   `dart format` melaporkan **0 changed**.
 - Artefak rilis lokal berhasil dibangun:
@@ -136,8 +139,20 @@ Log lengkap: [`docs/telemetry-logcat.txt`](docs/telemetry-logcat.txt).
 
 Workflow baru `Flutter CI (Week 14)` ada di
 [`../.github/workflows/flutter-ci-week14.yml`](../.github/workflows/flutter-ci-week14.yml)
-dan hanya membangun folder Week 14. Detail run terakhir (commit, tautan, dan
-artefak) dicatat di [`docs/release-report.md`](docs/release-report.md).
+dan hanya membangun folder Week 14.
+
+| Item | Nilai |
+|---|---|
+| Run | [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47636226453) |
+| Commit | `7b6476dd61d5cda78026eda43308b968f860b3d5` |
+| Status | **success** |
+| Durasi | 6m 27s (job 6m 26s) |
+| Test di CI | 76 test lulus |
+| Artefak | `android-builds-week14`, 88.898.746 byte (84,8 MB), retensi 7 hari |
+
+Seluruh 10 step berhasil: checkout, setup Flutter 3.47.1, `pub get`, format,
+analyze, test, build APK, build AAB, upload artefak, dan post-step. Detail ada di
+[`docs/release-report.md`](docs/release-report.md).
 
 ## Cara Menjalankan
 
