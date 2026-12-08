@@ -279,15 +279,3 @@ secure storage dan tidak muncul lagi sebagai plaintext di preferensi.
 4. **Risiko sisa yang diterima?** Debug signing key, tanpa pinning, dan SQLite
    tanpa enkripsi tingkat aplikasi — semuanya dicatat dengan syarat dan rencana
    tindak lanjut di risk register.
-
-## Tindakan manual yang diperlukan
-
-1. **Sebelum distribusi nyata:** buat keystore produksi, simpan
-   `android/key.properties` di luar Git, dan konfigurasikan
-   `signingConfigs.release`.
-2. **Verifikasi Firebase (opsional):** jika project Firebase tersedia, tambahkan
-   `google-services.json`, jalankan ulang, dan periksa dashboard Analytics/
-   Crashlytics. Tanpa akses tersebut, aplikasi tetap berjalan dengan fallback
-   lokal.
-3. **Rotasi key:** jika pernah memakai API key asli saat pengujian, cabut dan
-   buat key baru di Google AI Studio.
