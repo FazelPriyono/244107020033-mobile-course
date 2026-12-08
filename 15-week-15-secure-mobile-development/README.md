@@ -18,6 +18,9 @@ alasan dan kontrol kompensasinya.
   - AAB: **57.298.365 byte** (54,6 MB)
 - Build release dipasang dan dijalankan pada **emulator Pixel 7**
   (Android 16 / API 36), package `com.example.week5_offline_notes`.
+- Workflow `Flutter CI (Week 15)` **hijau** pada run
+  [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47963947823)
+  (commit `cacabae`, 5m 42s).
 - Enam temuan nyata diperbaiki; lihat
   [`docs/security-review.md`](docs/security-review.md).
 - Risiko sisa dan keputusan menerima risiko ada di
@@ -168,9 +171,16 @@ obfuscation, lalu mengunggah artefak `android-builds-week15`.
 
 | Item | Nilai |
 |---|---|
-| Status | _Diisi setelah workflow dijalankan pada push_ |
-| Test | 81 test |
-| Artefak | `android-builds-week15` (APK + AAB), retensi 7 hari |
+| Run | [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47963947823) |
+| Commit | `cacabaefa3fde1ac5a091141aef24ceb9c7cfeba` |
+| Status | **success** |
+| Durasi | 5m 42s |
+| Test di CI | 81 test |
+| Artefak | `android-builds-week15` (APK + AAB + symbols), retensi 7 hari |
+
+Seluruh step berhasil: checkout, setup Flutter 3.47.1, `pub get`, audit
+dependensi (non-blocking), format, analyze, test, build APK/AAB ter-obfuscate,
+dan upload artefak.
 
 ## Penggunaan AI dan verifikasi
 

@@ -398,6 +398,10 @@ Regresi: **81 test lulus** (76 test Week 14 + 5 test keamanan),
 - Build **release** final (`1.0.3+4`, ter-obfuscate) dipasang dan dijalankan;
   screenshot ada di [`../screenshots/`](../screenshots/).
 - Logcat release tidak memuat event telemetry.
+- CI `Flutter CI (Week 15)` run
+  [#1](https://github.com/FazelPriyono/244107020033-mobile-course/actions/runs/47963947823)
+  (commit `cacabae`) **success** dalam 5m 42s; artefak
+  `android-builds-week15` berisi APK, AAB, dan simbol.
 
 ## 7. Penggunaan AI (transparansi)
 
