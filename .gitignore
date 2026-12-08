@@ -88,3 +88,16 @@ build/
 !14-week-14-deployment-monitoring/android/
 !14-week-14-deployment-monitoring/android/**
 !14-week-14-deployment-monitoring/android/.gitignore
+
+# --- Week 15: hardening keamanan, butuh konfigurasi Android dan test tracked ---
+!15-week-15-secure-mobile-development/pubspec.yaml
+!15-week-15-secure-mobile-development/pubspec.lock
+!15-week-15-secure-mobile-development/analysis_options.yaml
+!15-week-15-secure-mobile-development/.gitignore
+!15-week-15-secure-mobile-development/test/
+!15-week-15-secure-mobile-development/test/**
+!15-week-15-secure-mobile-development/integration_test/
+!15-week-15-secure-mobile-development/integration_test/**
+!15-week-15-secure-mobile-development/android/
+!15-week-15-secure-mobile-development/android/**
+!15-week-15-secure-mobile-development/android/.gitignore

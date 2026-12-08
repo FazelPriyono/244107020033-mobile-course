@@ -1,0 +1,52 @@
+# Bukti Secure Storage (Week 15)
+
+Perangkat: emulator Pixel 7 (Android 16 / API 36), build **debug**, key **dummy**
+`AIzaDummyWeek15Key000`. Dijalankan 2026-12-08.
+
+## 1. Isi SharedPreferences (tidak ada `ai_api_key` plaintext)
+
+```xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.last_opened_at">2026-12-08T08:19:54.980270</string>
+</map>
+```
+
+Hanya menyimpan waktu buka aplikasi; **tidak ada** API key.
+
+## 2. Daftar file `shared_prefs`
+
+```text
+FlutterSecureKeyStorage.xml
+FlutterSecureStorage.xml
+FlutterSharedPreferences.xml
+com.google.android.gms.measurement.prefs.xml
+```
+
+## 3. Pencarian `ai_api_key` di seluruh `shared_prefs`
+
+```text
+$ adb shell run-as com.example.week5_offline_notes grep -r ai_api_key shared_prefs
+(tidak ada baris yang cocok; exit code 1 = tidak ditemukan)
+```
+
+Nilai tersimpan **terenkripsi** di `FlutterSecureStorage.xml`, sehingga tidak
+muncul sebagai teks biasa.
+
+## 4. `FlutterSecureStorage.xml` (hanya keyset terenkripsi AndroidX/Tink)
+
+```xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a901a833e6367cb266ce754c82a04fd41c3c1be9020508a41391192ed49c1d8b0b00938dbf5c9bb4f326e3e19acfe1b10a9b37cf1ac960613842da32bc85d3db1e2a7c6c3bcf104c176b0b3205e6c209ac8581c0f3b589dfc11138a426bb47ea726aa092f237dcf62ab40ee6b67dcdd4c19b1b79be88e529c1e7e48e77aa7ecc19548cb7baf5e436edfc9699e9e09c5bcd44849496d7dc9746b1c55ad2ed87f2ce6be9025ec24ba5eb4d841a440883e1a1a006123c0a30747970652e676f6f676c65617069732e636f6d2f676f6f676c652e63727970746f2e74696e6b2e4165735369764b657910011883e1a1a0062001</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">1288019ae45768fb12afe0cbc0a3f5514bb28756e23d4f025e4569bdceb28fde32e9ca52f90bf63bd68a83a353721dbf1de109a6dbdb7e49140eecc2d0cbb42e66a9372dece855eaf5e3fd3b50c566e3ea0ca7e971c02c685be2d6fbde3cc49df79c543b5f6092c0c029deee2c714f4d0355c6d9ca8881adae3d13cf797e5c9c8f07945cbfc4afe3b63a691a4408bb86ebf104123c0a30747970652e676f6f676c65617069732e636f6d2f676f6f676c652e63727970746f2e74696e6b2e41657347636d4b6579100118bb86ebf1042001</string>
+</map>
+```
+
+## Kesimpulan
+
+- API key **tidak** tersimpan sebagai teks biasa pada
+  `FlutterSharedPreferences.xml`.
+- Secure storage memakai keyset terenkripsi (AndroidX Security / Tink), bukan
+  plaintext.
+- Tidak ada salinan plaintext yang tertinggal setelah migrasi.

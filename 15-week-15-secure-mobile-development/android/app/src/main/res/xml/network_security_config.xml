@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Week 15 hardening (SEC-004/SEC-005):
+  - Tolak semua traffic cleartext (HTTP wajib TLS).
+  - Hanya percayai CA sistem; tidak ada pengecualian domain.
+  - Certificate pinning ke API pihak ketiga sengaja tidak dilakukan karena
+    risiko rotasi; lihat docs/risk-register.md (risiko diterima).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

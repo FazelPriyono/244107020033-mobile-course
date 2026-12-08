@@ -1,0 +1,70 @@
+name: Flutter CI (Week 15)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: 15-week-15-secure-mobile-development
+
+jobs:
+  test-and-build:
+    name: Format, analyze, test, and build hardened Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          # Dipin agar hasil format/analyze identik dengan environment lokal.
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Audit dependensi bersifat informatif; tidak memblokir build.
+      - name: Dependency audit (non-blocking)
+        run: flutter pub outdated
+        continue-on-error: true
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test integration_test
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Run tests with coverage
+        run: flutter test --coverage
+
+      - name: Build release APK (obfuscated)
+        run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+
+      - name: Build release AAB (obfuscated)
+        run: flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+
+      - name: Upload Android artifacts and symbols
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-builds-week15
+          path: |
+            15-week-15-secure-mobile-development/build/app/outputs/flutter-apk/app-release.apk
+            15-week-15-secure-mobile-development/build/app/outputs/bundle/release/app-release.aab
+            15-week-15-secure-mobile-development/build/symbols/
+          if-no-files-found: error
+          retention-days: 7
